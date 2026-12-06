@@ -1,0 +1,6 @@
+.dart_tool/
+.git/
+app.db
+app.db-*
+uploads/
+*.md

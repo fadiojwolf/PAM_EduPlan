@@ -1,7 +1,8 @@
 // PAM backend template - Dart/Shelf reference implementation.
 //
 // Start:  dart pub get && dart run
-// Env:    PORT (default 8080), JWT_SECRET (default dev-secret-change-me)
+// Env:    PORT (default 8080), JWT_SECRET (default dev-secret-change-me),
+//         DEMO_SEED=1 (демо-данные на пустой базе), DEMO_BULK=1 (+15 заданий)
 
 import 'dart:io';
 
@@ -13,6 +14,7 @@ import 'package:server/assignments.dart';
 import 'package:server/auth.dart';
 import 'package:server/courses.dart';
 import 'package:server/db.dart';
+import 'package:server/demo_seed.dart';
 import 'package:server/errors.dart';
 import 'package:server/files.dart';
 import 'package:server/notes.dart';
@@ -22,6 +24,10 @@ Future<void> main() async {
 
   initDb('app.db'); // creates app.db + schema on first start
   initFileStorage('uploads'); // creates uploads/ on first start
+
+  if (Platform.environment['DEMO_SEED'] == '1') {
+    seedDemoData(bulk: Platform.environment['DEMO_BULK'] == '1');
+  }
 
   final router =
       Router(notFoundHandler: (Request r) => notFound('Route not found'))
